@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// `npm run build` writes into ../public, which the backend already serves.
+// Local builds write into ../public, which the backend already serves.
+// Netlify publishes `dist` (see netlify.toml) and passes `--outDir dist`,
+// because `../public` sits outside the repo Netlify can deploy.
 // `npm run dev` proxies API + image requests to the backend on :3000.
 export default defineConfig({
   plugins: [react()],
